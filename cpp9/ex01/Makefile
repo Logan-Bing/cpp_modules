@@ -13,7 +13,7 @@ CFLAGS = -std=c++98 -Wall -Wextra -Werror
 TEST_SRCS = $(TEST_DIR)test.cpp $(SRCS_DIR)checker.cpp
 TEST_OBJS = $(addprefix $(BUILD_DIR), $(TEST_SRCS:.cpp=.o))
 
-SRCS = $(addprefix $(SRCS_DIR), main.cpp checker.cpp)
+SRCS = $(addprefix $(SRCS_DIR), main.cpp checker.cpp operators.cpp)
 OBJS = $(addprefix $(BUILD_DIR), $(SRCS:.cpp=.o))
 HEADERS = $(addprefix $(INC_DIR), header.hpp) $(UTILS_DIR)Debug.hpp
 

@@ -51,6 +51,7 @@ int main()
 {
 	if (CHECK_TYPE_TEST())
 		return 1;
+
 	// std::map<std::string, int> basics
 	// {
 	// 	{"8 9 * 9 - 9 - 9 - 4 - 1 +", 42},
