@@ -10,7 +10,7 @@ BUILD_DIR = build/
 
 CFLAGS = -std=c++98 -Wall -Wextra -Werror
 
-TEST_SRCS = $(TEST_DIR)test.cpp $(SRCS_DIR)checker.cpp
+TEST_SRCS = $(TEST_DIR)test.cpp $(addprefix $(SRCS_DIR), checker.cpp operators.cpp)
 TEST_OBJS = $(addprefix $(BUILD_DIR), $(TEST_SRCS:.cpp=.o))
 
 SRCS = $(addprefix $(SRCS_DIR), main.cpp checker.cpp operators.cpp)
