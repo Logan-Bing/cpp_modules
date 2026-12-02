@@ -6,7 +6,7 @@
 typedef std::string::iterator str_it;
 typedef std::string::const_iterator str_c_it;
 
-typedef long (*f_long)(int, int);
+typedef long (*f_long)(long, long);
 
 #define BAD_TYPE_ERROR "ERROR: Not valid type - "
 #define INT_OVERFLOW_ERROR "ERROR: Int overflow"

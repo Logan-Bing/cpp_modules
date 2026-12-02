@@ -1,6 +1,7 @@
 #include "../utils/utils.hpp"
 #include "../includes/header.hpp"
 #include <iostream>
+#include <stdexcept>
 
 bool	isValidOperator(char ch)
 {
@@ -42,8 +43,10 @@ int calcul(char ch, int a, int b)
 		if (ch == operators[i].first)
 		{
 			tmp = operators[i].second(a, b);
-			if (tmp > INT_MAX || tmp < INT_MIN)
+			if (tmp > INT_MAX)
+			{
 				throw std::runtime_error(INT_OVERFLOW_ERROR);
+			}
 			return tmp;
 		}
 	}
@@ -78,5 +81,16 @@ int	evaluate(const std::string& s)
 			}
 		}
 	}
+	if (nums.size() != 1)
+	{
+		throw std::runtime_error("ERROR: BAD FORMAT");
+	}
 	return nums.top();
 }
+
+int run(std::string& s)
+{
+	checkInputFormat(s);
+	return evaluate(s);
+}
+

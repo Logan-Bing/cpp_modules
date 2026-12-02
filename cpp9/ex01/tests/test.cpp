@@ -29,8 +29,10 @@ bool	CHECK_FORMAT_TEST()
 		"1 1 + + + + 1 1 1",
 		"1 1 + + 1 +",
 		"a",
+		"11 +",
 		"1 + 1",
-		"11 1 +"
+		"11 1 +",
+		"9 9 9 9 9 9 9 9 9 9 * * * * * * * * *"
 	};
 
 	size_t size = sizeof(TYPE_ERRORS) / sizeof(std::string);
@@ -40,14 +42,14 @@ bool	CHECK_FORMAT_TEST()
 
 		try
 		{
-			checkInputFormat(input);
+			run(input);
 
-			std::cout << "NOT CATCHED - " << input << std::endl;
+			std::cout << "NOT CATCHED: " << input << std::endl;
 			ret = false;
 		}
 		catch (std::exception& e)
 		{
-			std::cout << "CATCHED - " << input << std::endl;
+			std::cout << "CATCHED: " << input << std::endl;
 		}
 	}
 
@@ -73,7 +75,7 @@ bool	BASIC_TEST()
 		try
 		{
 			int expected = tests[i].second;
-			int result = evaluate(tests[i].first);
+			int result = run(tests[i].first);
 			if (result != expected)
 			{
 				ret = false;
