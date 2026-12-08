@@ -24,6 +24,11 @@ void	checkInputFormat(const std::string& s)
 	}
 }
 
+void	checkStackSize(const std::stack<int>& nums)
+{
+	if (nums.size() < 2) throw std::runtime_error(FORMAT_ERROR);
+}
+
 int calcul(char ch, int a, int b)
 {
 	typedef std::pair<char, f_long> Operator;
@@ -43,7 +48,7 @@ int calcul(char ch, int a, int b)
 		if (ch == operators[i].first)
 		{
 			tmp = operators[i].second(a, b);
-			if (tmp > INT_MAX)
+			if (tmp > INT_MAX || tmp < INT_MIN)
 			{
 				throw std::runtime_error(INT_OVERFLOW_ERROR);
 			}
@@ -59,10 +64,11 @@ int	evaluate(const std::string& s)
 
 	for (str_c_it it = s.begin(); it != s.end(); ++it)
 	{
-		if (isValidOperator(*it) && nums.size() >= 2)
+		if (isValidOperator(*it))
 		{
 			try
 			{
+				checkStackSize(nums);
 				int top = nums.top(); nums.pop();
 				int second = nums.top(); nums.pop();
 				nums.push(calcul(*it, second, top));
@@ -82,13 +88,11 @@ int	evaluate(const std::string& s)
 		}
 	}
 	if (nums.size() != 1)
-	{
-		throw std::runtime_error("ERROR: BAD FORMAT");
-	}
+		throw std::runtime_error(FORMAT_ERROR);
 	return nums.top();
 }
 
-int run(std::string& s)
+int run(const std::string& s)
 {
 	checkInputFormat(s);
 	return evaluate(s);

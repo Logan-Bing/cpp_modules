@@ -8,7 +8,7 @@ bool	isValidChar(char ch);
 void	checkInputFormat(const std::string& s);
 int 	calcul(char ch, int a, int b);
 int		evaluate(const std::string& s);
-int 	run(std::string& s);
+int 	run(const std::string& s);
 
 long	add(long a, long b);
 long	sub(long a, long b);
