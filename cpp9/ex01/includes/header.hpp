@@ -2,13 +2,15 @@
 #define __HEADER_HPP__
 
 #include <string>
+#include <stack>
 
 bool	isValidOperator(char ch);
 bool	isValidChar(char ch);
 void	checkInputFormat(const std::string& s);
+void	checkStackSize(const std::stack<int>& nums);
+
 int 	calcul(char ch, int a, int b);
 int		evaluate(const std::string& s);
-int 	run(const std::string& s);
 
 long	add(long a, long b);
 long	sub(long a, long b);

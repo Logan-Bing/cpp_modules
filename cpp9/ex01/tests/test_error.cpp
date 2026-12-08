@@ -1,8 +1,7 @@
 #include "../includes/header.hpp"
 #include "cpputest/includes/UtestMacros.h"
-#include <iostream>
 #include "cpputest/includes/TestHarness.h"
-#include <stdexcept>
+#include "test.hpp"
 
 TEST_GROUP(ErrorGroup){};
 
