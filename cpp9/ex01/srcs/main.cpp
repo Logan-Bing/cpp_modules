@@ -1,4 +1,4 @@
-#include "../includes/header.hpp"
+#include "../includes/RPN.hpp"
 #include "../utils/utils.hpp"
 #include <cctype>
 #include <climits>
@@ -17,12 +17,14 @@ int main(int argc, char *argv[])
 		{
 			checkInputFormat(s);
 			std::cout << evaluate(s) << std::endl;
+			return 0;
 		} 
 		catch (std::exception& e)
 		{
-			std::cout << e.what() << std::endl;
+			std::cerr << e.what() << std::endl;
 			return 1;
 		}
 	}
-	return 0;
+	std::cerr << "ERROR: invalid number of args" << std::endl;
+	return 1;
 }

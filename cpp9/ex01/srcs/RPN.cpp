@@ -1,4 +1,4 @@
-#include "../includes/header.hpp"
+#include "../includes/RPN.hpp"
 #include "../utils/utils.hpp"
 #include <climits>
 #include <stdexcept>
@@ -38,17 +38,10 @@ int	evaluate(const std::string& s)
 	{
 		if (isValidOperator(*it))
 		{
-			try
-			{
-				checkStackSize(nums);
-				int top = nums.top(); nums.pop();
-				int second = nums.top(); nums.pop();
-				nums.push(calcul(*it, second, top));
-			}
-			catch (std::runtime_error& e)
-			{
-				throw std::runtime_error(e);
-			}
+			checkStackSize(nums);
+			int top = nums.top(); nums.pop();
+			int second = nums.top(); nums.pop();
+			nums.push(calcul(*it, second, top));
 		}
 		else
 		{

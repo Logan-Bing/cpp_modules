@@ -1,4 +1,4 @@
-#include "../includes/header.hpp"
+#include "../includes/RPN.hpp"
 #include "cpputest/includes/CommandLineTestRunner.h"
 
 int run(const std::string& s)

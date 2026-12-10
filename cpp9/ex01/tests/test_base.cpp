@@ -1,4 +1,4 @@
-#include "../includes/header.hpp"
+#include "../includes/RPN.hpp"
 #include "cpputest/includes/UtestMacros.h"
 #include "cpputest/includes/TestHarness.h"
 #include "test.hpp"

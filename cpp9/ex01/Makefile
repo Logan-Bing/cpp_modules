@@ -10,9 +10,9 @@ BUILD_DIR = build/
 PLATFORM := $(shell uname -s)-$(shell uname -m)
 PLATFORM_FILE = $(BUILD_DIR).platform
 
-SRCS = $(addprefix $(SRCS_DIR), main.cpp checker.cpp operators.cpp eval.cpp)
+SRCS = $(addprefix $(SRCS_DIR), main.cpp checker.cpp operators.cpp RPN.cpp)
 OBJS = $(addprefix $(BUILD_DIR), $(SRCS:.cpp=.o))
-HEADERS = $(addprefix $(HEADER_DIR), header.hpp) $(UTILS_DIR)Debug.hpp
+HEADERS = $(addprefix $(HEADER_DIR), RPN.hpp) $(UTILS_DIR)Debug.hpp
 
 TEST_NAME = rpn_test
 TEST_DIR = tests/
@@ -21,7 +21,7 @@ ifneq ($(filter Linux-%,$(PLATFORM)),)
 TEST_LIB_DIR := $(TEST_LIB_DIR)/$(PLATFORM)
 endif
 TEST_LIB = $(TEST_LIB_DIR)/libCppUTest.a
-TEST_SRCS = $(addprefix $(TEST_DIR), main.cpp test_base.cpp test_error.cpp) $(addprefix $(SRCS_DIR), checker.cpp operators.cpp eval.cpp)
+TEST_SRCS = $(addprefix $(TEST_DIR), main.cpp test_base.cpp test_error.cpp) $(addprefix $(SRCS_DIR), checker.cpp operators.cpp RPN.cpp)
 TEST_OBJS = $(addprefix $(BUILD_DIR), $(TEST_SRCS:.cpp=.o))
 
 DEBUG ?= 0
