@@ -1,4 +1,3 @@
-#include "MutantStack.hpp"
 #include <climits>
 #include <cstdlib>
 #include <exception>
@@ -11,16 +10,11 @@
 #include <utility>
 #include <vector>
 
-typedef unsigned int (*f_uint)(unsigned int, unsigned int);
-
-unsigned int	add(unsigned int a, unsigned int b)
-{
-	return a + b;
-}
 
 int main()
 {
-	std::pair<char, char> pair();
-
-	std::cout << pair.first << std::endl;
-} a
+	int a = 1;
+	int b = 0;
+	int x = a / b;
+	std::cout << x;
+}
